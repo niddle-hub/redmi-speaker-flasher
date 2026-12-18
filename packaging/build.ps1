@@ -1,6 +1,6 @@
 # Build standalone Windows executables with PyInstaller:
-#   release\RedmiSpeakerFlasher.exe   one-click GUI (windowed)
-#   release\redmi-flasher.exe         CLI for humans and agents (console)
+#   release\RedmiSpeakerFlasher-GUI.exe   one-click GUI (windowed)
+#   release\RedmiSpeakerFlasher-CLI.exe   CLI for humans and agents (console)
 #   release\SHA256SUMS.txt            checksums for both
 #
 # Usage (from anywhere):
@@ -42,22 +42,22 @@ try {
     )
 
     if (-not $SkipGui) {
-        Write-Host "== RedmiSpeakerFlasher.exe (GUI) =="
-        & $Python -m PyInstaller @Common --windowed --name "RedmiSpeakerFlasher" `
+        Write-Host "== RedmiSpeakerFlasher-GUI.exe (GUI) =="
+        & $Python -m PyInstaller @Common --windowed --name "RedmiSpeakerFlasher-GUI" `
             (Join-Path $Root "packaging\launcher_gui.py")
         if ($LASTEXITCODE -ne 0) { throw "PyInstaller (GUI) failed" }
     }
 
     if (-not $SkipCli) {
-        Write-Host "== redmi-flasher.exe (CLI) =="
-        & $Python -m PyInstaller @Common --console --name "redmi-flasher" `
+        Write-Host "== RedmiSpeakerFlasher-CLI.exe (CLI) =="
+        & $Python -m PyInstaller @Common --console --name "RedmiSpeakerFlasher-CLI" `
             (Join-Path $Root "packaging\launcher_cli.py")
         if ($LASTEXITCODE -ne 0) { throw "PyInstaller (CLI) failed" }
     }
 
     $Sums = Join-Path $Release "SHA256SUMS.txt"
     $Lines = @()
-    foreach ($Name in @("RedmiSpeakerFlasher.exe", "redmi-flasher.exe")) {
+    foreach ($Name in @("RedmiSpeakerFlasher-GUI.exe", "RedmiSpeakerFlasher-CLI.exe")) {
         $Path = Join-Path $Release $Name
         if (Test-Path $Path) {
             $Hash = (Get-FileHash -Algorithm SHA256 -Path $Path).Hash.ToLowerInvariant()

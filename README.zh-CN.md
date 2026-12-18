@@ -15,7 +15,7 @@
 
 ## 功能
 
-* **一键操作**：运行 `RedmiSpeakerFlasher.exe`，选择“无开机提示音（官方）”，点击 **FLASH**，约 1 分 45 秒完成。
+* **一键操作**：运行 `RedmiSpeakerFlasher-GUI.exe`，选择“无开机提示音（官方）”，点击 **FLASH**，约 1 分 45 秒完成。
 * **无需 Zadig**：Windows 10/11 会为引导模式（`0000:2244`）自动加载 HidUsb 驱动，工具直接通过它通信；
   如果之前用 Zadig 装过 WinUSB，也仍然可用。
 * **只用官方固件**：从 `ics-resources.xiaomi.com` 下载官方压缩包，校验压缩包和固件的 SHA-256 / CRC16 后
@@ -31,7 +31,7 @@ MVAX。其他小米音箱**未经测试**，风险自负。**系统要求：** W
 
 ## 快速开始（普通用户）
 
-1. 从 Releases 页面下载 `RedmiSpeakerFlasher.exe` 并运行。
+1. 从 Releases 页面下载 `RedmiSpeakerFlasher-GUI.exe` 并运行。
 2. 用支持数据传输的 USB 线把音箱连接到电脑。状态栏变绿后，选择 **Without startup voice (official)**
    （无开机提示音），点击 **FLASH** 并确认。
 3. 刷写过程中不要拔线，音箱会静音约两分钟。完成后音箱会回到音频模式。

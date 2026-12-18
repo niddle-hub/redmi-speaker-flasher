@@ -25,7 +25,7 @@ This flasher does the whole job in one click:
 
 | | |
 |---|---|
-| **One click for humans** | `RedmiSpeakerFlasher.exe` — plug the speaker in, choose *Without startup voice*, press **FLASH**. About 1 min 45 s. |
+| **One click for humans** | `RedmiSpeakerFlasher-GUI.exe` — plug the speaker in, choose *Without startup voice*, press **FLASH**. About 1 min 45 s. |
 | **CLI for agents** | `redmi-flasher --json detect / diag / flash / restore-voice / rename / fw-info` — one JSON object per line, predictable exit codes (see [AGENTS.md](AGENTS.md)). |
 | **No Zadig** | On Windows 10/11 the bootloader mode (`0000:2244`) is a standard HID device; the flasher talks to it through the built-in HidUsb driver. If you already installed WinUSB with Zadig, that still works. |
 | **Official firmware only** | Downloads the archive from `ics-resources.xiaomi.com`, checks the archive SHA-256 and the firmware SHA-256/CRC16, caches it locally. You can also pass your own `.mvax` file. |
@@ -43,7 +43,7 @@ flash them at your own risk.
 
 ## Quick start (humans)
 
-1. Download `RedmiSpeakerFlasher.exe` from the [Releases](../../releases) page and run it. (Windows SmartScreen
+1. Download `RedmiSpeakerFlasher-GUI.exe` from the [Releases](../../releases) page and run it. (Windows SmartScreen
    may warn about an unsigned executable from a new project — "More info" → "Run anyway", or build it
    yourself from source.)
 2. Connect the speaker to the PC with the USB cable (it must be a **data** cable, not charge-only). The status

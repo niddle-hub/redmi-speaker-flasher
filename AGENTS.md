@@ -11,7 +11,7 @@ an agent that has no other context. A human can use the same commands.
 ## 1. Rules you must not break
 
 1. **Use the CLI only, with `--json`.** Do not click or screenshot the GUI, do not automate Zadig or any
-   other vendor GUI. For a human user, point them to `RedmiSpeakerFlasher.exe`.
+   other vendor GUI. For a human user, point them to `RedmiSpeakerFlasher-GUI.exe`.
 2. **Never touch any USB device other than `2717:5086` (interface MI_04 only) and `0000:2244`.** The tool
    already filters strictly; do not add commands that open other HID devices.
 3. **Flashing interrupts audio for about 2 minutes** (the speaker reboots into the bootloader). If a human is
@@ -36,7 +36,7 @@ Any one of:
 * `redmi-flasher` on `PATH` (installed via `pip install -e .` or `pipx install .`; entry point
   `redmi_flasher.cli:main`),
 * `python -m redmi_flasher` from a source checkout (`src/` on `PYTHONPATH` or package installed),
-* `redmi-flasher.exe` from the GitHub release zip, next to the GUI `RedmiSpeakerFlasher.exe`.
+* `RedmiSpeakerFlasher-CLI.exe` from the GitHub release zip, next to the GUI `RedmiSpeakerFlasher-GUI.exe`.
 
 All examples below use `redmi-flasher`. On Windows PowerShell, check `$LASTEXITCODE` after each call.
 
@@ -276,7 +276,7 @@ If a usage error occurs (bad flags, missing required `--firmware`/`--file`/`--na
 ```
 src/redmi_flasher/
   cli.py             argparse, JSON event stream, exit codes
-  gui.py             Tkinter one-window GUI (RedmiSpeakerFlasher.exe)
+  gui.py             Tkinter one-window GUI (RedmiSpeakerFlasher-GUI.exe)
   theme.py           Astryx-inspired light/dark colour and spacing tokens for the GUI
   session.py         shared high-level flow: prepare bootloader, choose transport, flash, diagnose
   bootjump.py        2717:5086 -> 0000:2244 feature report

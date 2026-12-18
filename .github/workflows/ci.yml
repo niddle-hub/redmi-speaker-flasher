@@ -46,7 +46,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev]" pyinstaller
-      - name: Build RedmiSpeakerFlasher.exe and redmi-flasher.exe
+      - name: Build RedmiSpeakerFlasher-GUI.exe and RedmiSpeakerFlasher-CLI.exe
         shell: pwsh
         run: ./packaging/build.ps1 -SkipTests
       - name: Show checksums
@@ -56,8 +56,8 @@ jobs:
         with:
           name: redmi-speaker-flasher-windows
           path: |
-            release/RedmiSpeakerFlasher.exe
-            release/redmi-flasher.exe
+            release/RedmiSpeakerFlasher-GUI.exe
+            release/RedmiSpeakerFlasher-CLI.exe
             release/SHA256SUMS.txt
           if-no-files-found: error
 
@@ -79,5 +79,6 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "redmi-speaker-flasher $TAG" --generate-notes
-          gh release upload "$TAG" release/RedmiSpeakerFlasher.exe release/redmi-flasher.exe release/SHA256SUMS.txt --clobber
+          gh release delete "$TAG" --yes >/dev/null 2>&1 || true
+          gh release create "$TAG" --title "redmi-speaker-flasher $TAG" --generate-notes
+          gh release upload "$TAG" release/RedmiSpeakerFlasher-GUI.exe release/RedmiSpeakerFlasher-CLI.exe release/SHA256SUMS.txt --clobber
