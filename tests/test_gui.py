@@ -41,3 +41,25 @@ def test_gui_module_imports_without_creating_a_window():
     # tkinter is imported lazily inside main(); importing the module must be side-effect free.
     assert callable(gui.main)
     assert callable(gui.format_status)
+
+
+def test_theme_palettes_share_tokens_and_light_values():
+    from redmi_flasher import theme
+    assert set(theme.LIGHT) == set(theme.DARK)
+    assert theme.palette(False) is theme.LIGHT
+    assert theme.palette(True) is theme.DARK
+    # Astryx neutral theme: light body/surface and accent, dark body/surface
+    assert theme.LIGHT["body"] == "#F1F4F7"
+    assert theme.DARK["body"] == "#111112"
+    assert theme.LIGHT["accent"] == "#0064E0"
+
+
+def test_status_tone_maps_speaker_states():
+    from redmi_flasher import theme
+    assert theme.status_tone({"state": "app"}) == "success"
+    assert theme.status_tone({"state": "bootloader", "transport": "hid"}) == "accent"
+    assert theme.status_tone({"state": "bootloader", "transport": "winusb"}) == "accent"
+    assert theme.status_tone({"state": "bootloader", "transport": None, "driver": "libusbK"}) == "error"
+    assert theme.status_tone({"state": "absent"}) == "neutral"
+    assert theme.status_tone({}) == "neutral"
+    assert theme.status_tone(None) == "neutral"

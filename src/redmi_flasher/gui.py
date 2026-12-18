@@ -2,7 +2,8 @@
 
 No driver installation, no Zadig, no admin rights. The window polls the speaker state once a second, shows
 progress and an ETA while flashing, and keeps the detailed per-packet log in a collapsible panel (the file
-itself is opened with the "Open logs folder" button).
+itself is opened with the "Open logs folder" button). The look follows the neutral Astryx design tokens
+(light/dark OS theme, accent primary button, muted cards).
 """
 
 import os
@@ -12,7 +13,7 @@ import threading
 import time
 import traceback
 
-from . import __version__, firmware_fetch, rename as rename_mod, session, usb_enum
+from . import __version__, firmware_fetch, rename as rename_mod, session, theme, usb_enum
 from .errors import FlasherError
 from .i18n import detect_lang, get_lang, set_lang, t
 from .logbook import Logbook
@@ -39,6 +40,188 @@ def format_status(st):
     return t("ui.status_absent")
 
 
+def _configure_styles(style, p):
+    """Apply the Astryx-inspired palette to the clam ttk theme (unique style names per role)."""
+    sp = theme
+    style.theme_use("clam")
+    style.configure(
+        ".",
+        background=p["body"],
+        foreground=p["text_primary"],
+        font=(theme.FONT_FAMILY, 10),
+        bordercolor=p["border"],
+        focuscolor=p["accent"],
+    )
+    style.configure("TFrame", background=p["body"])
+    style.configure("Card.TFrame", background=p["surface"])
+    style.configure("TLabel", background=p["body"], foreground=p["text_primary"])
+    style.configure(
+        "Heading.TLabel",
+        background=p["body"],
+        foreground=p["text_primary"],
+        font=(theme.FONT_FAMILY, 15, "bold"),
+    )
+    style.configure("Muted.TLabel", background=p["body"], foreground=p["text_secondary"])
+    style.configure(
+        "Error.TLabel",
+        background=p["body"],
+        foreground=p["error"],
+        font=(theme.FONT_FAMILY, 9, "bold"),
+    )
+    style.configure("Card.TLabel", background=p["surface"], foreground=p["text_primary"])
+    style.configure("CardMuted.TLabel", background=p["surface"], foreground=p["text_secondary"])
+    style.configure(
+        "CardStrong.TLabel",
+        background=p["surface"],
+        foreground=p["text_primary"],
+        font=(theme.FONT_FAMILY, 10, "bold"),
+    )
+
+    style.configure(
+        "Card.TRadiobutton",
+        background=p["surface"],
+        foreground=p["text_primary"],
+        focuscolor=p["surface"],
+        font=(theme.FONT_FAMILY, 10),
+        padding=(0, 2),
+        indicatorsize=14,
+        indicatormargin=(0, 0, sp.SP_2, 0),
+        indicatorbackground=p["field"],
+        indicatorforeground=p["accent"],
+        upperbordercolor=p["border_control"],
+        lowerbordercolor=p["border_control"],
+    )
+    style.map(
+        "Card.TRadiobutton",
+        background=[("active", p["surface"]), ("disabled", p["surface"])],
+        foreground=[("disabled", p["text_disabled"]), ("active", p["text_primary"])],
+        indicatorbackground=[("disabled", p["body"]), ("active", p["surface_hover"])],
+        indicatorforeground=[("disabled", p["text_disabled"]), ("selected", p["accent"])],
+        upperbordercolor=[("focus", p["accent"]), ("selected", p["accent"]), ("disabled", p["border"])],
+        lowerbordercolor=[("focus", p["accent"]), ("selected", p["accent"]), ("disabled", p["border"])],
+    )
+
+    style.configure(
+        "Field.TEntry",
+        fieldbackground=p["field"],
+        foreground=p["text_primary"],
+        bordercolor=p["border_control"],
+        lightcolor=p["field"],
+        darkcolor=p["field"],
+        insertcolor=p["text_primary"],
+        padding=(sp.SP_2, 6),
+    )
+    style.map(
+        "Field.TEntry",
+        bordercolor=[("focus", p["accent"]), ("disabled", p["border"])],
+        fieldbackground=[("disabled", p["body"])],
+        foreground=[("disabled", p["text_disabled"])],
+    )
+
+    style.configure(
+        "Field.TCombobox",
+        fieldbackground=p["field"],
+        background=p["surface"],
+        foreground=p["text_primary"],
+        bordercolor=p["border_control"],
+        lightcolor=p["field"],
+        darkcolor=p["field"],
+        arrowcolor=p["text_secondary"],
+        padding=(sp.SP_2, 4),
+    )
+    style.map(
+        "Field.TCombobox",
+        fieldbackground=[("readonly", p["field"]), ("disabled", p["body"])],
+        foreground=[("readonly", p["text_primary"]), ("disabled", p["text_disabled"])],
+        background=[("readonly", p["surface"]), ("active", p["surface_hover"])],
+        bordercolor=[("focus", p["accent"]), ("disabled", p["border"])],
+        arrowcolor=[("disabled", p["text_disabled"])],
+    )
+
+    style.configure(
+        "Primary.TButton",
+        background=p["accent"],
+        foreground=p["on_accent"],
+        bordercolor=p["accent"],
+        lightcolor=p["accent"],
+        darkcolor=p["accent"],
+        focuscolor=p["accent"],
+        font=(theme.FONT_FAMILY, 10, "bold"),
+        padding=(sp.SP_5, 9),
+        relief="flat",
+        borderwidth=0,
+    )
+    style.map(
+        "Primary.TButton",
+        background=[("disabled", p["neutral_muted"]), ("pressed", p["accent_pressed"]), ("active", p["accent_hover"])],
+        foreground=[("disabled", p["text_disabled"])],
+        bordercolor=[("disabled", p["border"]), ("pressed", p["accent_pressed"]), ("active", p["accent_hover"])],
+        lightcolor=[("disabled", p["border"]), ("pressed", p["accent_pressed"]), ("active", p["accent_hover"])],
+        darkcolor=[("disabled", p["border"]), ("pressed", p["accent_pressed"]), ("active", p["accent_hover"])],
+    )
+
+    style.configure(
+        "Secondary.TButton",
+        background=p["surface"],
+        foreground=p["text_primary"],
+        bordercolor=p["border_emphasized"],
+        lightcolor=p["surface"],
+        darkcolor=p["surface"],
+        focuscolor=p["surface"],
+        font=(theme.FONT_FAMILY, 10),
+        padding=(sp.SP_4, 9),
+        relief="flat",
+        borderwidth=1,
+    )
+    style.map(
+        "Secondary.TButton",
+        background=[("disabled", p["body"]), ("pressed", p["neutral_muted"]), ("active", p["surface_hover"])],
+        foreground=[("disabled", p["text_disabled"])],
+        bordercolor=[("disabled", p["border"]), ("active", p["border_control"])],
+        lightcolor=[("disabled", p["body"]), ("pressed", p["neutral_muted"]), ("active", p["surface_hover"])],
+        darkcolor=[("disabled", p["body"]), ("pressed", p["neutral_muted"]), ("active", p["surface_hover"])],
+    )
+
+    style.configure(
+        "Ghost.TButton",
+        background=p["body"],
+        foreground=p["text_secondary"],
+        bordercolor=p["body"],
+        lightcolor=p["body"],
+        darkcolor=p["body"],
+        focuscolor=p["body"],
+        font=(theme.FONT_FAMILY, 10),
+        padding=(sp.SP_3, 9),
+        relief="flat",
+        borderwidth=0,
+    )
+    style.map(
+        "Ghost.TButton",
+        background=[("active", p["neutral_muted"]), ("pressed", p["border"])],
+        foreground=[("active", p["text_primary"]), ("pressed", p["text_primary"])],
+        bordercolor=[("active", p["neutral_muted"]), ("pressed", p["border"])],
+        lightcolor=[("active", p["neutral_muted"]), ("pressed", p["border"])],
+        darkcolor=[("active", p["neutral_muted"]), ("pressed", p["border"])],
+    )
+
+    style.configure(
+        "Accent.Horizontal.TProgressbar",
+        troughcolor=p["track"],
+        background=p["accent"],
+        bordercolor=p["track"],
+        lightcolor=p["accent"],
+        darkcolor=p["accent"],
+        thickness=8,
+    )
+
+
+def _card(parent, p):
+    """A flat Astryx-like surface card with a 1px border."""
+    import tkinter as tk
+    return tk.Frame(parent, bg=p["surface"], highlightbackground=p["border"],
+                    highlightcolor=p["border"], highlightthickness=1, bd=0)
+
+
 def main():
     # A windowed executable has no console (stdout/stderr are None); when started from a terminal, make sure
     # error text is never lost to a legacy code page.
@@ -61,10 +244,27 @@ def main():
         print(t("err.other", detail=f"tkinter: {ex}"), file=sys.stderr)
         return 1
 
+    sp = theme
+    p = sp.palette(sp.detect_dark_mode())
+    base_geometry = "880x560"
+    log_geometry = "880x840"
+
     root = tk.Tk()
     root.title(t("ui.title"))
-    root.geometry("840x460")
-    root.minsize(720, 400)
+    root.geometry(base_geometry)
+    root.minsize(760, 500)
+    root.configure(bg=p["body"])
+
+    style = ttk.Style(root)
+    try:
+        _configure_styles(style, p)
+    except tk.TclError:
+        style.theme_use("clam")
+        _configure_styles(style, p)
+    root.option_add("*TCombobox*Listbox.background", p["surface"])
+    root.option_add("*TCombobox*Listbox.foreground", p["text_primary"])
+    root.option_add("*TCombobox*Listbox.selectBackground", p["accent"])
+    root.option_add("*TCombobox*Listbox.selectForeground", p["on_accent"])
 
     q = queue.Queue()
     logger = Logbook(prefix="gui", sink=lambda line: q.put(("log", line)))
@@ -90,65 +290,107 @@ def main():
     v_lang_label = tk.StringVar()
 
     # ---- layout ---------------------------------------------------------------------------------
-    head = ttk.Frame(root, padding=(12, 10, 12, 2))
+    head = ttk.Frame(root, padding=(sp.SP_6, sp.SP_5, sp.SP_6, sp.SP_3))
     head.pack(fill="x")
-    ttk.Label(head, textvariable=v_header, font=("Segoe UI", 12, "bold")).pack(anchor="w")
+    ttk.Label(head, textvariable=v_header, style="Heading.TLabel").pack(anchor="w")
 
-    top = ttk.Frame(root, padding=(12, 8, 12, 4))
+    status_card = _card(root, p)
+    status_card.pack(fill="x", padx=sp.SP_6)
+    status_body = ttk.Frame(status_card, style="Card.TFrame", padding=(sp.SP_5, sp.SP_4))
+    status_body.pack(fill="x")
+    status_body.columnconfigure(2, weight=1)
+    ttk.Label(status_body, textvariable=v_status_label, style="CardMuted.TLabel").grid(
+        row=0, column=0, sticky="w", padx=(0, sp.SP_3))
+    status_dot = tk.Label(status_body, text="●", bg=p["surface"], fg=p["text_secondary"],
+                          font=(sp.FONT_FAMILY, 11))
+    status_dot.grid(row=0, column=1, sticky="w", padx=(0, sp.SP_2))
+    status_lbl = ttk.Label(status_body, textvariable=v_status, style="CardStrong.TLabel",
+                           wraplength=640, justify="left")
+    status_lbl.grid(row=0, column=2, sticky="w")
+
+    fw_card = _card(root, p)
+    fw_card.pack(fill="x", padx=sp.SP_6, pady=(sp.SP_3, 0))
+    top = ttk.Frame(fw_card, style="Card.TFrame", padding=(sp.SP_5, sp.SP_4))
     top.pack(fill="x")
     top.columnconfigure(1, weight=1)
-    ttk.Label(top, textvariable=v_status_label).grid(row=0, column=0, sticky="w", padx=(0, 8))
-    ttk.Label(top, textvariable=v_status, font=("Segoe UI", 10, "bold")).grid(row=0, column=1, columnspan=2, sticky="w")
-    ttk.Label(top, textvariable=v_fw_label).grid(row=1, column=0, sticky="w", padx=(0, 8), pady=(10, 2))
+    ttk.Label(top, textvariable=v_fw_label, style="CardMuted.TLabel").grid(
+        row=0, column=0, sticky="nw", padx=(0, sp.SP_3))
 
     fw_choice = tk.StringVar(value="noremind")
     fw_path = tk.StringVar(value="")
-    r1 = ttk.Radiobutton(top, textvariable=v_noremind, value="noremind", variable=fw_choice)
-    r2 = ttk.Radiobutton(top, textvariable=v_remind, value="remind", variable=fw_choice)
-    r3 = ttk.Radiobutton(top, textvariable=v_file, value="file", variable=fw_choice)
-    r1.grid(row=2, column=1, sticky="w", pady=1)
-    r2.grid(row=3, column=1, sticky="w", pady=1)
-    r3.grid(row=4, column=1, sticky="w", pady=1)
-    file_entry = ttk.Entry(top, textvariable=fw_path)
-    file_entry.grid(row=5, column=1, sticky="we", pady=(4, 2))
-    browse_btn = ttk.Button(top, textvariable=v_browse, command=lambda: browse())
-    browse_btn.grid(row=5, column=2, sticky="w", padx=(6, 0), pady=(4, 2))
+    r1 = ttk.Radiobutton(top, textvariable=v_noremind, value="noremind", variable=fw_choice,
+                         style="Card.TRadiobutton")
+    r2 = ttk.Radiobutton(top, textvariable=v_remind, value="remind", variable=fw_choice,
+                         style="Card.TRadiobutton")
+    r3 = ttk.Radiobutton(top, textvariable=v_file, value="file", variable=fw_choice,
+                         style="Card.TRadiobutton")
+    r1.grid(row=0, column=1, sticky="w")
+    r2.grid(row=1, column=1, sticky="w", pady=(2, 0))
+    r3.grid(row=2, column=1, sticky="w", pady=(2, 0))
+    file_row = ttk.Frame(top, style="Card.TFrame")
+    file_row.grid(row=3, column=1, sticky="we", pady=(sp.SP_2, 0))
+    file_row.columnconfigure(0, weight=1)
+    file_entry = ttk.Entry(file_row, textvariable=fw_path, style="Field.TEntry")
+    file_entry.grid(row=0, column=0, sticky="we")
+    browse_btn = ttk.Button(file_row, textvariable=v_browse, command=lambda: browse(),
+                            style="Secondary.TButton")
+    browse_btn.grid(row=0, column=1, sticky="w", padx=(sp.SP_2, 0))
     file_entry.bind("<FocusIn>", lambda e: fw_choice.set("file"))
 
-    btns = ttk.Frame(root, padding=(12, 6, 12, 2))
+    btns = ttk.Frame(root, padding=(sp.SP_6, sp.SP_4, sp.SP_6, sp.SP_2))
     btns.pack(fill="x")
-    flash_btn = tk.Button(btns, textvariable=v_flash, command=lambda: do_flash(), bg="#c62828", fg="white",
-                          activebackground="#8e0000", activeforeground="white", disabledforeground="#f3c8c8",
-                          font=("Segoe UI", 11, "bold"), padx=18, pady=6, relief="flat", cursor="hand2")
+    flash_btn = ttk.Button(btns, textvariable=v_flash, command=lambda: do_flash(),
+                           style="Primary.TButton")
     flash_btn.pack(side="left")
-    rename_btn = ttk.Button(btns, textvariable=v_rename, command=lambda: do_rename())
-    rename_btn.pack(side="left", padx=(10, 0))
-    logs_btn = ttk.Button(btns, textvariable=v_logs, command=lambda: open_logs())
-    logs_btn.pack(side="left", padx=(6, 0))
-    log_btn = ttk.Button(btns, textvariable=v_log_toggle, command=lambda: toggle_log())
+    rename_btn = ttk.Button(btns, textvariable=v_rename, command=lambda: do_rename(),
+                            style="Secondary.TButton")
+    rename_btn.pack(side="left", padx=(sp.SP_2, 0))
+    logs_btn = ttk.Button(btns, textvariable=v_logs, command=lambda: open_logs(),
+                          style="Secondary.TButton")
+    logs_btn.pack(side="left", padx=(sp.SP_2, 0))
+    log_btn = ttk.Button(btns, textvariable=v_log_toggle, command=lambda: toggle_log(),
+                         style="Ghost.TButton")
     log_btn.pack(side="right")
 
-    prog_frame = ttk.Frame(root, padding=(12, 6, 12, 0))
+    prog_frame = ttk.Frame(root, padding=(sp.SP_6, sp.SP_2, sp.SP_6, 0))
     prog_frame.pack(fill="x")
-    prog = ttk.Progressbar(prog_frame, maximum=1000)
+    prog = ttk.Progressbar(prog_frame, maximum=1000, style="Accent.Horizontal.TProgressbar")
     prog.pack(fill="x")
-    ttk.Label(prog_frame, textvariable=v_phase).pack(anchor="w", pady=(4, 0))
-    unplug_lbl = tk.Label(prog_frame, textvariable=v_unplug, fg="#b00020", font=("Segoe UI", 9, "bold"))
-    unplug_lbl.pack(anchor="w")
+    ttk.Label(prog_frame, textvariable=v_phase, style="Muted.TLabel").pack(anchor="w", pady=(sp.SP_2, 0))
+    unplug_lbl = ttk.Label(prog_frame, textvariable=v_unplug, style="Error.TLabel")
+    unplug_lbl.pack(anchor="w", pady=(sp.SP_1, 0))
 
-    footer = ttk.Frame(root, padding=(12, 4, 12, 8))
+    footer = ttk.Frame(root, padding=(sp.SP_6, sp.SP_3, sp.SP_6, sp.SP_4))
     footer.pack(fill="x", side="bottom")
-    lang_box = ttk.Combobox(footer, state="readonly", width=8, values=("en", "ru"))
+    lang_box = ttk.Combobox(footer, state="readonly", width=6, values=("en", "ru"),
+                            style="Field.TCombobox")
     lang_box.set(get_lang())
     lang_box.pack(side="right")
-    ttk.Label(footer, textvariable=v_lang_label).pack(side="right", padx=(0, 6))
-    ttk.Label(footer, textvariable=v_logs_hint, foreground="#555555", wraplength=620, justify="left").pack(side="left")
+    ttk.Label(footer, textvariable=v_lang_label, style="Muted.TLabel").pack(side="right", padx=(0, sp.SP_2))
+    ttk.Label(footer, textvariable=v_logs_hint, style="Muted.TLabel", wraplength=640,
+              justify="left").pack(side="left")
 
-    log_frame = ttk.Frame(root, padding=(12, 0, 12, 0))
-    txt = ScrolledText(log_frame, font=("Consolas", 9), height=16, state="disabled")
+    log_frame = ttk.Frame(root, padding=(sp.SP_6, 0, sp.SP_6, 0))
+    txt = ScrolledText(
+        log_frame, font=(sp.FONT_MONO, 9), height=16, state="disabled",
+        bg=p["surface"], fg=p["text_primary"], insertbackground=p["text_primary"],
+        selectbackground=p["accent_muted"], selectforeground=p["text_primary"],
+        relief="flat", bd=0, highlightthickness=1, highlightbackground=p["border"],
+        highlightcolor=p["border"], padx=sp.SP_3, pady=sp.SP_2,
+    )
     txt.pack(fill="both", expand=True)
+    if hasattr(txt, "vbar"):
+        txt.vbar.configure(bg=p["border_emphasized"], troughcolor=p["surface"],
+                           activebackground=p["text_secondary"], relief="flat", bd=0,
+                           highlightthickness=0)
 
     # ---- behaviour ------------------------------------------------------------------------------
+    def set_status(text, tone="neutral"):
+        v_status.set(text)
+        color = sp.tone_color(p, tone)
+        status_dot.configure(fg=color)
+        status_lbl.configure(foreground=color)
+
     def append_log(line):
         txt.configure(state="normal")
         txt.insert("end", line + "\n")
@@ -185,18 +427,18 @@ def main():
         if not ui["busy"]:
             v_unplug.set("")
         if ui["device"] is not None:
-            v_status.set(format_status(ui["device"]))
+            set_status(format_status(ui["device"]), sp.status_tone(ui["device"]))
         else:
-            v_status.set(t("ui.status_checking"))
+            set_status(t("ui.status_checking"), "neutral")
 
     def refresh_status():
         try:
             ui["device"] = usb_enum.detect()
         except Exception as ex:  # noqa: BLE001
             ui["device"] = {"state": "absent"}
-            v_status.set(t("err.other", detail=str(ex)))
+            set_status(t("err.other", detail=str(ex)), "error")
             return
-        v_status.set(format_status(ui["device"]))
+        set_status(format_status(ui["device"]), sp.status_tone(ui["device"]))
 
     def poll_device():
         if not ui["busy"]:
@@ -204,10 +446,10 @@ def main():
         root.after(1000, poll_device)
 
     def browse():
-        p = filedialog.askopenfilename(parent=root, title=t("ui.file_title"),
-                                       filetypes=[("MVAX firmware", "*.mvax *.MVAX"), ("All files", "*.*")])
-        if p:
-            fw_path.set(p)
+        pth = filedialog.askopenfilename(parent=root, title=t("ui.file_title"),
+                                         filetypes=[("MVAX firmware", "*.mvax *.MVAX"), ("All files", "*.*")])
+        if pth:
+            fw_path.set(pth)
             fw_choice.set("file")
 
     def open_logs():
@@ -220,11 +462,11 @@ def main():
     def toggle_log():
         ui["log_visible"] = not ui["log_visible"]
         if ui["log_visible"]:
-            log_frame.pack(fill="both", expand=True, padx=0, pady=(0, 4), before=footer)
-            root.geometry("840x680")
+            log_frame.pack(fill="both", expand=True, padx=0, pady=(0, sp.SP_1), before=footer)
+            root.geometry(log_geometry)
         else:
             log_frame.pack_forget()
-            root.geometry("840x460")
+            root.geometry(base_geometry)
         v_log_toggle.set(t("ui.hide_log") if ui["log_visible"] else t("ui.show_log"))
 
     def on_lang(_event=None):

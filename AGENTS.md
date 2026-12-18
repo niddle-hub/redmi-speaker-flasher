@@ -277,6 +277,7 @@ If a usage error occurs (bad flags, missing required `--firmware`/`--file`/`--na
 src/redmi_flasher/
   cli.py             argparse, JSON event stream, exit codes
   gui.py             Tkinter one-window GUI (RedmiSpeakerFlasher.exe)
+  theme.py           Astryx-inspired light/dark colour and spacing tokens for the GUI
   session.py         shared high-level flow: prepare bootloader, choose transport, flash, diagnose
   bootjump.py        2717:5086 -> 0000:2244 feature report
   usb_enum.py        SetupAPI enumeration, strict VID/PID filter, transport choice
