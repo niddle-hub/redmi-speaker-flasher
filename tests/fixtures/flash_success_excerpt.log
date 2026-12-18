@@ -1,0 +1,86 @@
+00:03:59.635 Файл: noremind.mvax  (1263405 байт), CRC16 0x0141 — OK
+00:03:59.635 Разделы: id1: 0xf @ 0x69ba35, id2: 0xfd0c8 @ 0x0, id3: 0x5f0 @ 0x0, id4: 0x37000 @ 0x1c7000, id6: 0x30 @ 0x0
+00:03:59.635 FlashBoot: 0x12620 байт (не перезаписывается), прикладной код с 0x20000
+00:03:59.635 Code к записи: 0xdd0c8 байт = 222 блоков по 4 КиБ, шифрование: да
+00:03:59.635 Const к записи: 0x37000 байт = 55 блоков, адрес 0x1c7000
+00:03:59.637 Открыт загрузчик USB\VID_0000&PID_2244\A&AB935FC&0&10 (драйвер WinUSB), интерфейс 0, класс 0x3, конечные точки: 
+00:03:59.638 Отправляю план прошивки (cxxx)…
+00:03:59.642   SET_REPORT cxxx try1: ok=True err=0 OK n=256 4.7мс  [63 78 78 78 00 00 00 00 c8 d0 0d 00 00 70 03 00]
+00:03:59.850   GET_REPORT ответ на cxxx (200 мс): ok=False err=121 SEM_TIMEOUT (таймаут) n=0 207.3мс данные=да [63 78 78 78 00 00 00 00 55 55 ff ff ff 70 03 00]
+00:03:59.850   ответ: 63 78 78 78 00 00 00 00 55 55 ff ff → загрузчик просит записать: Code, Const
+00:03:59.850 Раздел Code: 0xdd0c8 байт, 222 блоков. Команда стирания…
+00:03:59.881   SET_REPORT Code erase-cmd try1: ok=True err=0 OK n=256 31.3мс  [63 6f 64 65 64 61 74 61 00 00 00 00 00 00 00 00]
+00:03:59.881   стирание Code (утилита ждала бы 444 мс): жду 444 мс, шина молчит
+00:04:00.390   SET_REPORT Code блок 1 пакет 0 try1: ok=True err=0 OK n=256 5.1мс  [f9 22 43 d6 d2 56 b9 91 43 c2 e3 35 d1 e6 c2 75]
+00:04:00.397   SET_REPORT Code блок 1 пакет 1 try1: ok=True err=0 OK n=256 5.4мс  [24 59 ad a1 cb 9e b3 5c 53 07 00 b0 dd 7b 50 5f]
+00:04:00.404   SET_REPORT Code блок 1 пакет 2 try1: ok=True err=0 OK n=256 5.9мс  [7d 87 1a 28 31 d4 de 8b eb dc c8 21 5d 3e e8 86]
+00:04:00.411   SET_REPORT Code блок 1 пакет 3 try1: ok=True err=0 OK n=256 5.4мс  [7c f6 a9 cb 3e 5d 3d 4e 5f 51 75 3d 64 f7 8e 18]
+00:04:00.418   SET_REPORT Code блок 1 пакет 4 try1: ok=True err=0 OK n=256 5.6мс  [ec 3b 5b 98 dd 5e d2 35 9f c4 6c f2 7e f5 dc 64]
+00:04:00.425   SET_REPORT Code блок 1 пакет 5 try1: ok=True err=0 OK n=256 5.4мс  [8f 9f f7 0a b1 6f ed d8 14 1d 94 cf 09 a0 47 4c]
+00:04:00.432   SET_REPORT Code блок 1 пакет 6 try1: ok=True err=0 OK n=256 5.9мс  [16 91 08 63 ca 53 0d ae 01 47 0d 41 8a 4f 7f 00]
+00:04:00.439   SET_REPORT Code блок 1 пакет 7 try1: ok=True err=0 OK n=256 5.4мс  [85 fe 2c 35 cd eb a6 f2 43 f1 b1 74 b1 98 fc 8d]
+00:04:00.446   SET_REPORT Code блок 1 пакет 8 try1: ok=True err=0 OK n=256 5.8мс  [68 26 e2 61 85 47 d0 31 a5 85 2a a7 4a 0d 85 9b]
+00:04:00.453   SET_REPORT Code блок 1 пакет 9 try1: ok=True err=0 OK n=256 5.8мс  [26 57 83 93 d6 14 f9 dd 1b a6 f6 fe 80 63 24 d6]
+00:04:00.460   SET_REPORT Code блок 1 пакет 10 try1: ok=True err=0 OK n=256 5.4мс  [af 50 a7 a3 4a fd b9 74 f2 5f a6 80 61 69 39 cd]
+00:04:00.467   SET_REPORT Code блок 1 пакет 11 try1: ok=True err=0 OK n=256 5.5мс  [33 5a 44 10 b4 96 4c 97 f8 43 5c 9a 7c 37 4f f1]
+00:04:00.474   SET_REPORT Code блок 1 пакет 12 try1: ok=True err=0 OK n=256 5.6мс  [cb ee 91 1f ab fd 77 4c de d5 ff e6 97 b2 18 d2]
+00:04:00.481   SET_REPORT Code блок 1 пакет 13 try1: ok=True err=0 OK n=256 5.6мс  [22 b5 5e 30 22 22 15 0b 4b 0e e6 e7 94 91 c0 b5]
+00:04:00.488   SET_REPORT Code блок 1 пакет 14 try1: ok=True err=0 OK n=256 5.6мс  [ed e4 da f4 5f 2b 1e 2a 29 ee 15 5e bd 53 84 26]
+00:04:00.495   SET_REPORT Code блок 1 пакет 15 try1: ok=True err=0 OK n=256 5.4мс  [e6 50 7d 24 c3 69 e0 c8 c3 03 fb 07 58 23 05 40]
+00:04:00.705   GET_REPORT Code блок 1 (200 мс): ok=False err=121 SEM_TIMEOUT (таймаут) n=0 208.1мс данные=да [f9 22 43 d6 d2 56 b9 91 55 c2 e3 35 d1 e6 c2 75]
+00:04:00.705   Code: 1/222 блоков, 0.3 с, ошибок подтверждения: 0
+00:04:00.735   SET_REPORT Code блок 2 пакет 0 try1: ok=True err=0 OK n=256 30.7мс  [04 c7 7b 0f ef 91 55 0a c4 09 f4 43 82 fa 85 76]
+00:04:00.742   SET_REPORT Code блок 2 пакет 1 try1: ok=True err=0 OK n=256 5.9мс  [db 05 de 90 0b 70 aa bd ac f4 c4 f1 7e 30 01 f4]
+00:04:00.749   SET_REPORT Code блок 2 пакет 2 try1: ok=True err=0 OK n=256 5.6мс  [a9 d8 a5 4f 45 ac f4 3b 70 d1 5f 2f d4 92 4a 5f]
+00:04:00.756   SET_REPORT Code блок 2 пакет 3 try1: ok=True err=0 OK n=256 5.8мс  [72 95 f4 e3 e6 b8 b6 af 4b 84 c8 bb 2a 0f b6 b7]
+00:04:00.763   SET_REPORT Code блок 2 пакет 4 try1: ok=True err=0 OK n=256 5.4мс  [8d 46 f1 1e bd c2 14 39 03 2c 79 67 3e 06 58 cf]
+00:04:00.770   SET_REPORT Code блок 2 пакет 5 try1: ok=True err=0 OK n=256 5.9мс  [d6 bd 09 a3 99 9c 53 fb f9 08 71 f1 e8 4f 41 36]
+00:04:00.777   SET_REPORT Code блок 2 пакет 6 try1: ok=True err=0 OK n=256 5.4мс  [4b 92 d0 44 71 64 75 14 a1 cd 2d 31 70 5a 4a 24]
+00:04:00.784   SET_REPORT Code блок 2 пакет 7 try1: ok=True err=0 OK n=256 5.9мс  [3b 49 5a 6f 3f df de 00 09 1c 8e 37 d9 8d 14 a4]
+00:04:00.791   SET_REPORT Code блок 2 пакет 8 try1: ok=True err=0 OK n=256 5.7мс  [0c 57 c0 bb 9c 8c 3a 51 0d 66 7d 06 b9 ac 39 d9]
+00:04:00.798   SET_REPORT Code блок 2 пакет 9 try1: ok=True err=0 OK n=256 5.5мс  [5b b1 13 53 bd 8d e1 03 c3 31 a6 a7 55 92 0d 33]
+00:04:00.805   SET_REPORT Code блок 2 пакет 10 try1: ok=True err=0 OK n=256 5.4мс  [65 67 1e e4 c4 8f e4 69 e1 d9 74 1c 5d 50 0f a0]
+00:04:00.812   SET_REPORT Code блок 2 пакет 11 try1: ok=True err=0 OK n=256 5.4мс  [f9 c8 cd 85 0c c0 16 b8 2d 1f 3e 46 c3 ef 38 49]
+00:04:00.819   SET_REPORT Code блок 2 пакет 12 try1: ok=True err=0 OK n=256 5.9мс  [20 ec 67 59 a8 01 2a 45 b8 4c d9 36 c3 87 12 cf]
+00:04:00.826   SET_REPORT Code блок 2 пакет 13 try1: ok=True err=0 OK n=256 5.4мс  [34 09 e7 18 3e fb 0b ad 13 67 9b de 1f b6 d9 44]
+00:04:00.833   SET_REPORT Code блок 2 пакет 14 try1: ok=True err=0 OK n=256 5.7мс  [ae 2b 49 16 92 27 c7 d2 43 b8 c7 a7 ca 4e d9 0e]
+00:04:00.840   SET_REPORT Code блок 2 пакет 15 try1: ok=True err=0 OK n=256 6.0мс  [25 98 b2 2c 88 89 1f 87 77 e9 fc 18 2e 4b 92 7e]
+00:04:01.046   GET_REPORT Code блок 2 (200 мс): ok=False err=121 SEM_TIMEOUT (таймаут) n=0 203.7мс данные=да [04 c7 7b 0f ef 91 55 0a 55 09 f4 43 82 fa 85 76]
+00:05:16.482   Code: 222/222 блоков, 76.1 с, ошибок подтверждения: 0
+00:05:16.482 Раздел Code записан и подтверждён загрузчиком.
+00:05:16.482   пауза после Code, как у утилиты: жду 3500 мс, шина молчит
+00:05:20.007 Переоткрываю загрузчик (после записи Code)…
+00:05:20.508 Открыт загрузчик USB\VID_0000&PID_2244\A&AB935FC&0&10 (драйвер WinUSB), интерфейс 0, класс 0x3, конечные точки: 
+00:05:20.509 Отправляю план прошивки (cxxx)…
+00:05:20.540   SET_REPORT cxxx try1: ok=True err=0 OK n=256 31.4мс  [63 78 78 78 00 00 00 00 c8 d0 0d 00 00 70 03 00]
+00:05:20.754   GET_REPORT ответ на cxxx (200 мс): ok=False err=121 SEM_TIMEOUT (таймаут) n=0 214.3мс данные=да [63 78 78 78 00 00 00 00 55 55 ff ff ff 70 03 00]
+00:05:20.754   ответ: 63 78 78 78 00 00 00 00 55 55 ff ff → загрузчик просит записать: Code, Const
+00:05:20.755 Раздел Const: 0x37000 байт, 55 блоков. Команда стирания…
+00:05:20.786   SET_REPORT Const erase-cmd try1: ok=True err=0 OK n=256 31.5мс  [63 6f 6e 73 74 64 61 74 00 70 03 00 00 70 1c 00]
+00:05:20.786   стирание Const (утилита ждала бы 165 мс): жду 165 мс, шина молчит
+00:05:21.215   SET_REPORT Const блок 1 пакет 0 try1: ok=True err=0 OK n=256 227.6мс  [ff fd 20 c4 74 8d 36 95 55 7e cf ed be df ed fe]
+00:05:21.225   SET_REPORT Const блок 1 пакет 1 try1: ok=True err=0 OK n=256 4.8мс  [ce 96 12 97 e2 97 67 fe 22 bb a6 ae 22 9f a8 66]
+00:05:21.235   SET_REPORT Const блок 1 пакет 2 try1: ok=True err=0 OK n=256 4.9мс  [ed dc 1a 4f 12 d2 ee 34 05 b1 62 73 5c 7c 82 d4]
+00:05:21.245   SET_REPORT Const блок 1 пакет 3 try1: ok=True err=0 OK n=256 4.8мс  [2f db 76 36 cf 2b 0e b0 42 c9 5a 11 5c 00 00 ff]
+00:05:21.255   SET_REPORT Const блок 1 пакет 4 try1: ok=True err=0 OK n=256 4.7мс  [a6 96 6d 28 eb 0e b0 ae 3c c4 ce ab 75 c2 d1 9d]
+00:05:21.265   SET_REPORT Const блок 1 пакет 5 try1: ok=True err=0 OK n=256 4.5мс  [3b 28 8b 9c ea 0d 5b 1c 0c 4d e5 78 3c de 8c 97]
+00:05:21.275   SET_REPORT Const блок 1 пакет 6 try1: ok=True err=0 OK n=256 4.5мс  [32 e4 d4 c1 d0 33 a6 a5 df 32 ef 44 31 d0 eb 44]
+00:05:21.285   SET_REPORT Const блок 1 пакет 7 try1: ok=True err=0 OK n=256 4.7мс  [4a d9 0e 2a 6a 05 8f 30 85 49 ab 19 e8 ba 43 10]
+00:05:21.295   SET_REPORT Const блок 1 пакет 8 try1: ok=True err=0 OK n=256 4.5мс  [c8 23 7a 68 de 96 38 22 82 99 9f aa 68 ef 68 a1]
+00:05:21.306   SET_REPORT Const блок 1 пакет 9 try1: ok=True err=0 OK n=256 5.3мс  [9a a4 aa 0e bb 44 3b 23 2f 98 91 c6 a6 99 5b 47]
+00:05:21.316   SET_REPORT Const блок 1 пакет 10 try1: ok=True err=0 OK n=256 4.9мс  [e9 6c 35 05 d1 19 a2 07 d7 ef 34 93 3f 7f 49 c3]
+00:05:21.326   SET_REPORT Const блок 1 пакет 11 try1: ok=True err=0 OK n=256 4.8мс  [2e b0 64 30 00 ff fd 20 c4 74 8d b6 aa be 4b 31]
+00:05:21.336   SET_REPORT Const блок 1 пакет 12 try1: ok=True err=0 OK n=256 4.6мс  [4c 24 ef d8 d3 c7 6a cb 16 41 55 e4 b0 8e 57 32]
+00:05:21.346   SET_REPORT Const блок 1 пакет 13 try1: ok=True err=0 OK n=256 4.7мс  [82 fa 9e b2 04 a6 1c 75 a5 ce 23 1c 1a 8e 98 ed]
+00:05:21.356   SET_REPORT Const блок 1 пакет 14 try1: ok=True err=0 OK n=256 4.7мс  [b6 a8 6d 3b a8 98 5b 5f 34 81 30 db 1a e5 6d 87]
+00:05:21.366   SET_REPORT Const блок 1 пакет 15 try1: ok=True err=0 OK n=256 4.8мс  [f6 1e 90 70 21 97 52 4c cb 7a 89 08 69 54 1a b7]
+00:05:21.581   GET_REPORT Const блок 1 (200 мс): ok=False err=121 SEM_TIMEOUT (таймаут) n=0 209.6мс данные=да [ff fd 20 c4 74 8d 36 95 55 7e cf ed be df ed fe]
+00:05:21.581   Const: 1/55 блоков, 0.6 с, ошибок подтверждения: 0
+00:05:42.733 Раздел Const записан и подтверждён загрузчиком.
+00:05:42.833 Отправляю завершение (upinfo/ok)…
+00:05:42.864   SET_REPORT upinfo try1: ok=False err=31 GEN_FAILURE (STALL/ошибка транзакции) n=0 31.2мс  [75 70 69 6e 66 6f 00 00 6f 6b 00 00 00 00 00 00]
+00:05:42.865   повтор отправки upinfo: попытка 1 не прошла (31 GEN_FAILURE (STALL/ошибка транзакции), 31 мс)
+00:05:43.065   SET_REPORT upinfo try2: ok=False err=22 BAD_COMMAND n=0 0.0мс  [75 70 69 6e 66 6f 00 00 6f 6b 00 00 00 00 00 00]
+00:05:43.065   колонка ушла в перезагрузку сразу после завершения — это нормально
+00:05:43.065 Жду, пока колонка загрузится в рабочем режиме (USB 2717:5086)…
+00:06:13.107 Колонка не появилась за 30 с. Переподключите её по USB.

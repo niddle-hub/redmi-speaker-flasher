@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# PyInstaller / local release artifacts
+*.spec.bak
+/release/
+
+# Local logs, device tests
+logs/
+*.log
+!tests/fixtures/*.log
+*.part
+
+# Firmware and vendor files: NEVER commit these (proprietary, Xiaomi / MV-Silicon).
+# The flasher downloads the official archive at runtime; see docs/protocol.md.
+*.mvax
+*.MVAX
+*.zip
+*.docx
+*.exe
+*.dll
+*.lib
+*.msi
+*.pdb
+*.obj
+official/
+tool/
+g/
+flasher/
+re_*.exe
+zadig*
+hidproxy.ini
+hidproxy.log

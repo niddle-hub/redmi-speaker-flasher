@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redmi-speaker-flasher"
+version = "1.0.0"
+description = "Flasher for the Redmi PC Speaker (Redmi 电脑音箱, MV-Silicon BP10) - removes or restores the startup voice over USB, no Zadig needed"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "redmi-pc-speaker-flasher contributors" }]
+keywords = [
+    "redmi", "xiaomi", "pc speaker", "电脑音箱", "MV-Silicon", "BP10", "MVAX",
+    "startup voice", "开机提示音", "firmware", "flash", "flasher", "usb", "hid",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Win32 (MS Windows)",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Hardware",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+redmi-flasher = "redmi_flasher.cli:main"
+
+[project.gui-scripts]
+redmi-flasher-gui = "redmi_flasher.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

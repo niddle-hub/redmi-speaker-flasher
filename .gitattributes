@@ -1,0 +1,14 @@
+# Normalise line endings: LF in the repository and in the working tree on every OS.
+* text=auto eol=lf
+
+# Windows scripts may keep CRLF; binaries are never touched or diffed as text.
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.exe binary
+*.dll binary
+*.mvax binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.ico binary

@@ -1,0 +1,12 @@
+LIBRARY hid
+EXPORTS
+  HidD_GetHidGuid
+  HidD_GetPreparsedData
+  HidD_FreePreparsedData
+  HidP_GetCaps
+  HidD_GetAttributes
+  HidD_GetFeature
+  HidD_SetFeature
+  HidD_GetInputReport
+  HidD_SetOutputReport
+

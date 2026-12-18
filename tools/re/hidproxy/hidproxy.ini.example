@@ -1,0 +1,11 @@
+; Copy to hidproxy.ini next to hid.dll (and next to the vendor tool's exe).
+; hidproxy.ini and hidproxy.log are resolved relative to the DLL, not the working directory.
+[proxy]
+; 1 = log every HidD_* call and pass it straight through (use this to capture the jump command).
+; 0 = also apply the workarounds below to handles of the bootloader 0000:2244 (research only).
+Passthrough=1
+; Applied only when Passthrough=0: hold the bus idle after "codedata" / "constdat" erase commands.
+PostEraseCmdDelayMs=3000
+; Applied only when Passthrough=0: retries for timed-out input reports of the bootloader.
+MaxTimeoutRetries=6
+RetryDelayMs=200
